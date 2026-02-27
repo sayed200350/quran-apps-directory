@@ -251,13 +251,9 @@ export class AppListComponent implements OnInit, OnDestroy, AfterViewInit {
         this.apps = apiApps.map((app) =>
           this.apiService.formatAppForDisplay(app),
         );
-        // Re-apply current filter whenever apps update
-        if (!this.searchQuery.trim() && !this.isSmartSearchActive) {
-          if (this.selectedCategory === "all") {
-            this.filteredApps = this.apps;
-          } else {
-            this.applyCategoryAndSearchFilters();
-          }
+        // If no category is selected, update filtered apps
+        if (this.selectedCategory === "all" && !this.searchQuery.trim()) {
+          this.filteredApps = this.apps;
         }
       });
 
